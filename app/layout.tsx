@@ -12,6 +12,8 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 const siteUrl = 'https://hanzalakamil.vercel.app'
+const portraitUrl =
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/mayri%20image-bhoUAU7IPhFZO9YkCtRfCbebZx0P2C.png'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,12 +44,21 @@ export const metadata: Metadata = {
       'Full-Stack Software Engineer and IoT Engineer in Lahore, Pakistan. Web platforms, backend APIs, AI integrations, and IoT solutions.',
     firstName: 'Hanzala',
     lastName: 'Kamil',
+    images: [
+      {
+        url: portraitUrl,
+        width: 460,
+        height: 460,
+        alt: 'Hanzala Kamil, Full-Stack Software Engineer & IoT Engineer',
+      },
+    ],
   },
   twitter: {
     card: 'summary',
     title: 'Hanzala Kamil | Full-Stack Software Engineer & IoT Engineer',
     description:
       'Full-Stack Software Engineer and IoT Engineer in Lahore, Pakistan.',
+    images: [portraitUrl],
   },
   robots: { index: true, follow: true },
 }
@@ -58,6 +69,7 @@ const personJsonLd = {
   name: 'Hanzala Kamil',
   jobTitle: 'Full-Stack Software Engineer & IoT Engineer',
   url: siteUrl,
+  image: portraitUrl,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Lahore',
