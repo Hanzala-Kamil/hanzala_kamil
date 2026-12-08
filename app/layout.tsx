@@ -11,11 +11,82 @@ const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
 })
 
+const siteUrl = 'https://hanzalakamil.vercel.app'
+
 export const metadata: Metadata = {
-  title: 'Hanzala Kamil — Full-Stack Engineer',
+  metadataBase: new URL(siteUrl),
+  title: 'Hanzala Kamil | Full-Stack Software Engineer & IoT Engineer',
   description:
-    'Full-Stack Software Engineer in Lahore, Pakistan building web platforms, backend APIs, AI integrations, and IoT solutions with React, Next.js, NestJS, and Flutter.',
-  authors: [{ name: 'Hanzala Kamil' }],
+    'Hanzala Kamil is a Full-Stack Software Engineer and IoT Engineer in Lahore, Pakistan, building web platforms, backend APIs, AI integrations, and IoT solutions with React, Next.js, NestJS, Node.js, and TypeScript.',
+  applicationName: 'Hanzala Kamil Portfolio',
+  authors: [{ name: 'Hanzala Kamil', url: siteUrl }],
+  creator: 'Hanzala Kamil',
+  keywords: [
+    'Hanzala Kamil',
+    'Full-Stack Software Engineer',
+    'IoT Engineer',
+    'NestJS Developer',
+    'React Developer',
+    'Next.js Developer',
+    'TypeScript',
+    'Lahore',
+    'Pakistan',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'profile',
+    url: siteUrl,
+    siteName: 'Hanzala Kamil',
+    title: 'Hanzala Kamil | Full-Stack Software Engineer & IoT Engineer',
+    description:
+      'Full-Stack Software Engineer and IoT Engineer in Lahore, Pakistan. Web platforms, backend APIs, AI integrations, and IoT solutions.',
+    firstName: 'Hanzala',
+    lastName: 'Kamil',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Hanzala Kamil | Full-Stack Software Engineer & IoT Engineer',
+    description:
+      'Full-Stack Software Engineer and IoT Engineer in Lahore, Pakistan.',
+  },
+  robots: { index: true, follow: true },
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Hanzala Kamil',
+  jobTitle: 'Full-Stack Software Engineer & IoT Engineer',
+  url: siteUrl,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lahore',
+    addressCountry: 'PK',
+  },
+  worksFor: { '@type': 'Organization', name: 'Satus Systems' },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Riphah International University',
+  },
+  knowsAbout: [
+    'Full-Stack Development',
+    'IoT',
+    'React',
+    'Next.js',
+    'NestJS',
+    'Node.js',
+    'TypeScript',
+    'PostgreSQL',
+    'OpenAI API',
+    'TTLock',
+    'Tuya',
+    'WLED',
+  ],
+  sameAs: [
+    'https://github.com/Hanzala-Kamil',
+    'https://www.linkedin.com/in/hanzalakamil/',
+    'https://www.credly.com/users/hanzala-kamil',
+  ],
 }
 
 export const viewport: Viewport = {
@@ -34,6 +105,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} motion-safe:scroll-smooth bg-surface`}
     >
       <body className="min-h-screen bg-surface font-body text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
